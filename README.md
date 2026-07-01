@@ -57,7 +57,7 @@ If no LP's inventory covers the order, the winner index decrypts to `255` (senti
 ## Architecture
 
 ```
-darkpool-fx/
+zarks/
 ├── contracts/                 Hardhat + Solidity
 │   ├── contracts/
 │   │   ├── DarkPool.sol       Core matching engine (fhEVM v0.11)
@@ -125,8 +125,8 @@ darkpool-fx/
 ### 1. Clone
 
 ```bash
-git clone https://github.com/replicolabs/darkpool-fx.git
-cd darkpool-fx
+git clone https://github.com/replicolabs/zarks.git
+cd zarks
 ```
 
 ### 2. Contracts
