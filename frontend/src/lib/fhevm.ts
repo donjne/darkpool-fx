@@ -20,7 +20,7 @@ async function getOrCreateInstance(): Promise<FhevmInstance> {
         setTimeout(
             () => reject(new Error(
                 "fhEVM init timed out after 60 s. " +
-                "Make sure MetaMask is connected to Sepolia, then click Retry."
+                "Make sure network is on Sepolia, then reload."
             )),
             60_000,
         )
