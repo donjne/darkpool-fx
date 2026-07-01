@@ -38,7 +38,7 @@ function HowItWorksModal({ onClose }: { onClose: () => void }) {
         {
             n: "04",
             title: "KMS decrypts only the winner",
-            body: "The Zama key-management service decrypts just the winner index under a cryptographic proof. The contract verifies the proof onchain before finalising.",
+            body: "The Zama key-management service decrypts just the winner index under a cryptographic proof. The contract verifies the proof onchain before finalizing.",
         },
         {
             n: "05",

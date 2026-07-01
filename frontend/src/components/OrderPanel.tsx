@@ -463,7 +463,7 @@ export function OrderPanel() {
                         placeholder="10000"
                     />
                     <p className="text-[11px] text-ink-muted mt-1">
-                        Encrypted on the client — no one sees your order size before settlement.
+                        Encrypted on the client, no one sees your order size before settlement.
                     </p>
                 </div>
 
@@ -480,7 +480,7 @@ export function OrderPanel() {
                         <svg className="w-3 h-3 animate-spin shrink-0" viewBox="0 0 12 12" fill="none">
                             <circle cx="6" cy="6" r="4.5" stroke="currentColor" strokeWidth="2.5" strokeDasharray="14 8" strokeLinecap="round"/>
                         </svg>
-                        Initialising fhEVM…
+                        Initializing fhEVM…
                     </p>
                 )}
                 {fhevmState.status === "error" && (

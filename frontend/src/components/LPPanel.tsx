@@ -119,7 +119,7 @@ export function LPPanel() {
 
             if (!isOp) {
                 setStep("setOperator");
-                setStatusMsg("Authorising Zarks as cUSDT operator…");
+                setStatusMsg("Authorizing Zarks as cUSDT operator…");
                 const expiry = Math.floor(Date.now() / 1000) + 30 * 24 * 3600;
                 const opHash = await writeContractAsync({
                     address: CUSDT_ADDRESS, abi: CUSDT_ABI,
@@ -219,7 +219,7 @@ export function LPPanel() {
                 </div>
 
                 {fhevmState.status === "loading" && (
-                    <p className="text-xs text-ink-muted flex items-center gap-2"><Spinner />Initialising fhEVM…</p>
+                    <p className="text-xs text-ink-muted flex items-center gap-2"><Spinner />Initializing fhEVM…</p>
                 )}
                 {fhevmState.status === "error" && (
                     <p className="text-xs text-failure">{fhevmState.error}</p>
@@ -252,7 +252,7 @@ export function LPPanel() {
 
                 {!address && <p className="text-xs text-ink-muted">Connect your wallet to continue.</p>}
                 {fhevmState.status === "loading" && address && (
-                    <p className="text-xs text-ink-muted flex items-center gap-2"><Spinner />Initialising fhEVM…</p>
+                    <p className="text-xs text-ink-muted flex items-center gap-2"><Spinner />Initializing fhEVM…</p>
                 )}
                 {fhevmState.status === "error" && (
                     <p className="text-xs text-failure">{fhevmState.error}</p>
@@ -311,7 +311,7 @@ export function LPPanel() {
             </div>
 
             {fhevmState.status === "loading" && (
-                <p className="text-xs text-ink-muted flex items-center gap-2"><Spinner />Initialising fhEVM…</p>
+                <p className="text-xs text-ink-muted flex items-center gap-2"><Spinner />Initializing fhEVM…</p>
             )}
             {fhevmState.status === "error" && (
                 <p className="text-xs text-failure">{fhevmState.error}</p>

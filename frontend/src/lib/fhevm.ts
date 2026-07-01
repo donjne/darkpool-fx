@@ -14,20 +14,40 @@ async function getOrCreateInstance(): Promise<FhevmInstance> {
     if (_instance) return _instance;
     if (_initPromise) return _initPromise;
 
-    _initPromise = (async () => {
-        // Dynamic import keeps WASM out of the SSR bundle.
-        const { initSDK, createInstance, SepoliaConfig } =
-            await import("@zama-fhe/relayer-sdk/web");
+    // One top-level timeout that covers WASM compile AND createInstance so
+    // neither step can hang silently forever.
+    const abort = new Promise<never>((_, reject) =>
+        setTimeout(
+            () => reject(new Error(
+                "fhEVM init timed out after 60 s. " +
+                "Make sure MetaMask is connected to Sepolia, then click Retry."
+            )),
+            60_000,
+        )
+    );
 
-        await initSDK();
+    _initPromise = Promise.race([
+        (async () => {
+            // Dynamic import keeps the WASM binary out of the SSR bundle.
+            const { initSDK, createInstance, SepoliaConfig } =
+                await import("@zama-fhe/relayer-sdk/web");
 
-        const provider = (window as any).ethereum;
-        if (!provider) throw new Error("No injected wallet found (MetaMask required)");
+            // WASM compile — typically 10–30 s on first load.
+            await initSDK();
 
-        const inst = await createInstance({ ...SepoliaConfig, network: provider });
-        _instance = inst;
-        return inst;
-    })();
+            const provider = (window as any).ethereum;
+            if (!provider) throw new Error("No injected wallet — install MetaMask and reload.");
+
+            // Fetches chain ID via MetaMask and initialises the FHE keypair.
+            const inst = await createInstance({ ...SepoliaConfig, network: provider });
+            _instance = inst;
+            return inst;
+        })(),
+        abort,
+    ]);
+
+    // Clear on any failure so the next call retries from scratch.
+    _initPromise.catch(() => { _initPromise = null; });
 
     return _initPromise;
 }
