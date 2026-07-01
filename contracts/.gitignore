@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Hardhat compilation output
+artifacts/
+cache/
+
+# TypeChain generated types
+typechain-types/
+
+# fhEVM plugin temp directory
+fhevmTemp/
+
+# Environment 
+.env
+.env.local
+.env.*.local
+
+# Coverage
+coverage/
+coverage.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
