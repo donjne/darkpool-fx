@@ -2,6 +2,10 @@
 
 A confidential FX matching engine for stablecoin remittance corridors built on [Zama fhEVM v0.11](https://docs.zama.org/protocol). Order sizes and LP inventory stay encrypted onchain throughout the entire lifecycle, from submission through matching and settlement.
 
+## Demo
+
+[![Zarks demo video](https://img.youtube.com/vi/-GlZ3zBWgDY/maxresdefault.jpg)](https://youtu.be/-GlZ3zBWgDY)
+
 ## What it does
 
 Zarks lets liquidity providers and takers exchange USDC for NGN-pegged stablecoins without revealing their position sizes to each other or to the mempool.
